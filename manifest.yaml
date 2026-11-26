@@ -1,0 +1,56 @@
+# The manifest of the invoicing extension, the only copy.
+# Served by the backend at GET /manifest.yaml (service/src/http/manifest.rs, which compiles this file
+# in). Only `remote` is filled, when the request is served: with EXTENSION_URL plus
+# /mf/mf-manifest.json. Everything else is written out here. `version` is set by scripts/version.py
+# with the rest of the repository's version, and `expose` and `shared` follow SHARED_DEPENDENCIES in
+# @zerpto/ui (web.ui/src/federation.js).
+# Shape and checks: srv.iam/service/src/extensions/manifest.rs and manifest_check.rs.
+# `invoicing` is first-party and not a core extension (`CORE_KEYS` in IAM): it is registered with
+# this address and approved once, and each company can then enable or disable it. Nothing
+# registers it yet.
+key: invoicing
+name: Invoicing
+description: Customer invoices, vendor bills and aging.
+version: "0.1.0"
+core_api: "^1"
+requires:
+  services: []
+  grpc: []
+  topics: []
+  permissions: []
+backend:
+  publishes: []
+  # `invoicing.{resource}.{action}`; IAM qualifies them as `zerpto.invoicing.{key}`, which is what
+  # the service asks for (service/src/http/v1/controllers/access.rs). Keep in step with
+  # federation/remote/permissions.ts.
+  permissions:
+    - { key: "ar.read", kind: read, minimum_plan: free, description: "View customer invoices." }
+    - { key: "ar.manage", kind: write, minimum_plan: free, description: "Create, change, post and void customer invoices." }
+    - { key: "ap.read", kind: read, minimum_plan: free, description: "View vendor bills." }
+    - { key: "ap.manage", kind: write, minimum_plan: free, description: "Create, change, post and void vendor bills." }
+frontend:
+  mode: module-federation
+  remote: ${remote}
+  expose: ./Routes
+  # Groups: sales, purchases, inventory, accounting, tax-assets, catalog. Icons: names in
+  # web.app/src/components/app/menu-icons.ts. Routes are handled by federation/remote/router.ts.
+  # Order follows the document flow: customers/vendors 10, orders 20, deliveries/receipts 30,
+  # invoices/bills 35, payments 40.
+  menu:
+    - key: invoices
+      group: sales
+      order: 35
+      icon: document-text
+      label: { en: Sales invoices, id: Faktur penjualan }
+      route: /invoicing/invoices
+      create_route: /invoicing/invoices/new
+      permission: ar.read
+    - key: bills
+      group: purchases
+      order: 35
+      icon: document-text
+      label: { en: Purchase bills, id: Faktur pembelian }
+      route: /invoicing/bills
+      create_route: /invoicing/bills/new
+      permission: ap.read
+  shared: {"react": "^19.2.0", "react/jsx-runtime": "^19.2.0", "react/jsx-dev-runtime": "^19.2.0", "react-dom": "^19.2.0", "react-dom/client": "^19.2.0", "@headlessui/react": "^2.2.0", "@zerpto/ui": "^0.1.0"}

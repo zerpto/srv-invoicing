@@ -1,0 +1,5 @@
+{
+  "key": "invoicing",
+  "route": "/invoicing",
+  "port": 3011
+}
