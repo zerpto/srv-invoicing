@@ -9,10 +9,11 @@ use crate::{
 };
 
 impl Model {
-    /// The entry the bill books, as the monolith's `try_confirm`: Dr each
-    /// line's account for its subtotal (one line per account, in the order
-    /// the lines first use it), Cr the payable for the total. Dated on the
-    /// invoice date. The same frozen bill always gives the same entry.
+    /// The entry the bill books, as the monolith's `try_confirm`: Dr each line's account for its
+    /// subtotal (one line per account, in the order the lines first use it), Cr the payable for the
+    /// total.
+    ///
+    /// Dated on the invoice date. The same frozen bill always gives the same entry.
     pub(super) fn journal_posting(
         &self,
         payable: Uuid,

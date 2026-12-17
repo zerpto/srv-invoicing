@@ -1,6 +1,7 @@
-//! Customer invoices (AR): what the tenant bills its customers. Ported from
-//! the monolith's `models/ar_invoices.rs`; the customer, items and accounts
-//! are checked over gRPC, and the entry is booked in accounting.
+//! Customer invoices (AR): what the tenant bills its customers.
+//!
+//! Ported from the monolith's `models/ar_invoices.rs`; the customer, items and accounts are checked
+//! over gRPC, and the entry is booked in accounting.
 //!
 //! Posting calls accounting, so it cannot be one transaction. A draft is
 //! first frozen (`posting_started_at`, `receivable_account_id`): it can no

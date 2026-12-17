@@ -7,12 +7,12 @@ use crate::models::{
 };
 
 impl Model {
-    /// Marks a frozen draft posted with the entry accounting booked for it and
-    /// the down payments payment applied to it, which come off the amount
-    /// due (the monolith's `settle_status`), with what payment's events have
-    /// already said about its allocations (a down payment taken back before
-    /// the posting finished). A bill already posted with that entry is
-    /// returned as it is.
+    /// Marks a frozen draft posted with the entry accounting booked for it and the down payments
+    /// payment applied to it, which come off the amount due (the monolith's `settle_status`), with
+    /// what payment's events have already said about its allocations (a down payment taken back
+    /// before the posting finished).
+    ///
+    /// A bill already posted with that entry is returned as it is.
     ///
     /// # Errors
     ///

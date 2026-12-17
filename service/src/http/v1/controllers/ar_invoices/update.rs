@@ -9,6 +9,12 @@ use super::{find::find, respond::respond};
 use crate::http::v1::{controllers::Access, requests::ar_invoices::UpdateInvoiceRequest};
 
 /// `PATCH /v1/ar/invoices/{id}`: change a draft.
+///
+/// # Errors
+///
+/// `400` for a malformed body, `401`, `403`, `404` for an unknown invoice, `409` when the invoice is
+/// not a draft, `422` for a refused field or line, `503 dependency_unavailable` when a peer cannot
+/// answer.
 #[debug_handler]
 pub async fn update(
     session: CurrentSession,

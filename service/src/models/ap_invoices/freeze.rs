@@ -4,12 +4,12 @@ use super::{BillError, MatchStatus, Model};
 use crate::models::{Freeze, Status};
 
 impl Model {
-    /// Starts posting a draft, under its row lock. A bill over the three-way
-    /// match is refused. A bill with nothing to book (a total of zero) is
-    /// posted at once without an entry, as in the monolith. Otherwise the
-    /// draft is frozen with `payable` as the account it books to; a draft
-    /// frozen before keeps its account, so a retry books exactly what the
-    /// first attempt did.
+    /// Starts posting a draft, under its row lock.
+    ///
+    /// A bill over the three-way match is refused. A bill with nothing to book (a total of zero) is
+    /// posted at once without an entry, as in the monolith. Otherwise the draft is frozen with
+    /// `payable` as the account it books to; a draft frozen before keeps its account, so a retry
+    /// books exactly what the first attempt did.
     ///
     /// # Errors
     ///

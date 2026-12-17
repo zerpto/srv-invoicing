@@ -8,12 +8,12 @@ use zerpto_proto::fulfillment::v1::{
 
 use super::{DeliveryLineRef, Peer, PeerClients};
 
-/// The delivery lines of the tenant's sales order, from fulfillment, in the
-/// order fulfillment gives them (oldest delivery first). Without
-/// `delivery_ids` (no duplicates, at most 100) they are the lines of every
-/// posted delivery of the order; with them, the lines of exactly those
-/// deliveries of the order, whatever their status (a delivery the tenant or
-/// the order does not have is left out).
+/// The delivery lines of the tenant's sales order, from fulfillment, in the order fulfillment gives
+/// them (oldest delivery first).
+///
+/// Without `delivery_ids` (no duplicates, at most 100) they are the lines of every posted delivery
+/// of the order; with them, the lines of exactly those deliveries of the order, whatever their
+/// status (a delivery the tenant or the order does not have is left out).
 ///
 /// # Errors
 ///

@@ -1,4 +1,7 @@
-use std::collections::{BTreeSet, HashMap};
+use std::{
+    collections::{BTreeSet, HashMap},
+    hash::BuildHasher,
+};
 
 use loco_rs::app::AppContext;
 use uuid::Uuid;
@@ -14,12 +17,12 @@ use crate::{grpc::peers, http::IdKind};
 /// # Errors
 ///
 /// `422` for a refused line, `503` when a peer cannot answer.
-pub async fn check_lines(
+pub async fn check_lines<S: BuildHasher + Sync>(
     ctx: &AppContext,
     tenant_id: Uuid,
     side: LineSide,
     lines: Vec<NewLine>,
-    receipts: &HashMap<Uuid, ReceiptSnapshot>,
+    receipts: &HashMap<Uuid, ReceiptSnapshot, S>,
 ) -> Result<PricedLines, Problem> {
     let item_ids: BTreeSet<Uuid> = lines
         .iter()

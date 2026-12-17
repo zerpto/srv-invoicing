@@ -9,10 +9,10 @@ use zerpto_proto::payment::v1::{
 
 use super::{DownPaymentOutcome, DownPaymentRequest, Peer, PeerClients};
 
-/// Asks payment to apply the vendor's unapplied down payments on the bill's
-/// purchase orders. Payment applies them at most once per bill, so repeating
-/// it is safe; when this fails with `503`, whether they were applied is
-/// unknown and the caller must repeat it.
+/// Asks payment to apply the vendor's unapplied down payments on the bill's purchase orders.
+///
+/// Payment applies them at most once per bill, so repeating it is safe; when this fails with `503`,
+/// whether they were applied is unknown and the caller must repeat it.
 ///
 /// # Errors
 ///

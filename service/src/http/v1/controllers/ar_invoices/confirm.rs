@@ -8,6 +8,11 @@ use crate::http::v1::controllers::Access;
 /// `POST /v1/ar/invoices/{id}/confirm`: post a draft to the ledger. Safe to
 /// repeat after a `503`. With an `Idempotency-Key`, a retry returns the
 /// invoice as it is.
+///
+/// # Errors
+///
+/// `401`, `403`, `404` for an unknown invoice, `409` when the invoice is not a draft, `422` when it
+/// cannot be posted, `503 dependency_unavailable` when a peer cannot answer (repeat the call).
 #[debug_handler]
 pub async fn confirm(
     session: CurrentSession,

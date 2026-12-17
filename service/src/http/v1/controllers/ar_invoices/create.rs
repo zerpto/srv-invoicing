@@ -16,6 +16,11 @@ use crate::{
 
 /// `POST /v1/ar/invoices`: create a draft. With an `Idempotency-Key`, a retry
 /// returns the same invoice.
+///
+/// # Errors
+///
+/// `400` for a malformed body, `401`, `403`, `409` for a conflict with a stored invoice, `422` for a
+/// refused field or line, `503 dependency_unavailable` when a peer cannot answer.
 #[debug_handler]
 pub async fn create(
     session: CurrentSession,

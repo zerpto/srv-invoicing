@@ -9,10 +9,11 @@ use crate::{
 };
 
 impl Model {
-    /// Posts a draft: Dr Accounts Receivable, Cr revenue, booked in
-    /// accounting. Safe to repeat: the draft is frozen first, and accounting
-    /// books an invoice at most once, so a retry after a lost answer finishes
-    /// the same posting. Accounting refusing the entry unfreezes the draft.
+    /// Posts a draft: Dr Accounts Receivable, Cr revenue, booked in accounting.
+    ///
+    /// Safe to repeat: the draft is frozen first, and accounting books an invoice at most once, so
+    /// a retry after a lost answer finishes the same posting. Accounting refusing the entry
+    /// unfreezes the draft.
     ///
     /// # Errors
     ///

@@ -1,6 +1,7 @@
-//! What this service asks of its peers over gRPC. Every call fails closed with
-//! `503` when the peer cannot answer, `unimplemented` included. Never call one
-//! while a database transaction is open: ask first and pass the answer in.
+//! What this service asks of its peers over gRPC.
+//!
+//! Every call fails closed with `503` when the peer cannot answer, `unimplemented` included. Never
+//! call one while a database transaction is open: ask first and pass the answer in.
 //!
 //! - IAM (`zerpto.iam.v1.Tenants`): `tenant` (base currency, today).
 //! - Partner (`zerpto.partner.v1`): `customer`, `vendor`.

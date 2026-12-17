@@ -1,6 +1,7 @@
-//! This service's gRPC server and its clients. The health service is in
-//! `zerpto_core::grpc` and the IAM permission client in `zerpto_core::iam`;
-//! other contracts come from the `zerpto-proto` crate (`contract.proto`, see
+//! This service's gRPC server and its clients.
+//!
+//! The health service is in `zerpto_core::grpc` and the IAM permission client in
+//! `zerpto_core::iam`; other contracts come from the `zerpto-proto` crate (`contract.proto`, see
 //! `proto/README.md`).
 //!
 //! - Served: `customer_invoices` and `vendor_bills`

@@ -3,9 +3,11 @@ use loco_rs::prelude::*;
 use super::{BillError, Column, Entity};
 use crate::models::{invoice_documents, Status};
 
-/// An uploaded file of the tenant that no other bill that is not void uses,
-/// as the monolith's `document`. `bill_id` is the bill it is meant for, which
-/// may already hold it. Run inside the transaction that stores the bill.
+/// An uploaded file of the tenant that no other bill that is not void uses, as the monolith's
+/// `document`.
+///
+/// `bill_id` is the bill it is meant for, which may already hold it. Run inside the transaction
+/// that stores the bill.
 ///
 /// # Errors
 ///

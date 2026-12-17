@@ -1,9 +1,9 @@
-//! This service's models. Every table has a single `id` primary key, a UUIDv7
-//! generated in `ActiveModelBehavior::before_save`; the pattern is in
-//! `zerpto_core::events::outbox` (`entity.rs` and `model.rs`). Other services'
-//! records (customers, vendors, items, accounts, journal entries, receipts,
-//! purchase orders) are plain UUID columns, checked over gRPC
-//! (`grpc::peers`).
+//! This service's models.
+//!
+//! Every table has a single `id` primary key, a `UUIDv7` generated in
+//! `ActiveModelBehavior::before_save`; the pattern is in `zerpto_core::events::outbox` (`entity.rs`
+//! and `model.rs`). Other services' records (customers, vendors, items, accounts, journal entries,
+//! receipts, purchase orders) are plain UUID columns, checked over gRPC (`grpc::peers`).
 
 pub mod _entities;
 pub mod ap_invoice_lines;

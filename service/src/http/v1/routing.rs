@@ -4,9 +4,10 @@ use zerpto_core::http::problem::with_request_id;
 
 use super::controllers::{ap_invoices, ar_invoices};
 
-/// Every `/v1` route group of this service, mounted in `App::routes` with
-/// `AppRoutes::add_routes`. A group has one prefix, so each controller gets its
-/// own `Routes` here, with the request-id layer so errors quote it.
+/// Every `/v1` route group of this service, mounted in `App::routes` with `AppRoutes::add_routes`.
+///
+/// A group has one prefix, so each controller gets its own `Routes` here, with the request-id layer
+/// so errors quote it.
 ///
 /// Health checks are not here: Loco's `/_health`, `/_ping` and `/_readiness`
 /// are mounted by `AppRoutes::with_default_routes()`.

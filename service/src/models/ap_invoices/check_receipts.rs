@@ -13,11 +13,11 @@ use crate::{
     },
 };
 
-/// Checks the goods receipt lines the bill lines name, as the monolith's
-/// `price`: each must exist, be on a posted receipt, be for an order of
-/// `vendor_id`, and not be on another bill that is not void (`bill_id` is the
-/// bill being changed, which may already cover it). Asks fulfillment and
-/// order, so never run it inside a database transaction; the unique claim on
+/// Checks the goods receipt lines the bill lines name, as the monolith's `price`: each must exist,
+/// be on a posted receipt, be for an order of `vendor_id`, and not be on another bill that is not
+/// void (`bill_id` is the bill being changed, which may already cover it).
+///
+/// Asks fulfillment and order, so never run it inside a database transaction; the unique claim on
 /// `active_receipt_line_id` settles a race when the lines are stored.
 ///
 /// Returns what each line keeps of its receipt, by receipt line id.

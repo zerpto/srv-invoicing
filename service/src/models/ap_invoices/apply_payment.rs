@@ -10,12 +10,12 @@ use crate::{
 };
 
 impl Model {
-    /// Applies what a payment event says about one bill: records its
-    /// allocations, works out what the bill owes from its
-    /// `down_payment_applied` and all of them, and moves the status
-    /// (`posted`, `partially_paid`, `paid`), publishing
-    /// `ap_invoice.amount_due_changed` in the same transaction when the amount
-    /// moved. Safe to repeat and to receive out of order.
+    /// Applies what a payment event says about one bill: records its allocations, works out what
+    /// the bill owes from its `down_payment_applied` and all of them, and moves the status
+    /// (`posted`, `partially_paid`, `paid`), publishing `ap_invoice.amount_due_changed` in the same
+    /// transaction when the amount moved.
+    ///
+    /// Safe to repeat and to receive out of order.
     ///
     /// Ported from the monolith's `take_payment`, `restore_payment` and
     /// `settle_status`. A bill still being posted only records the
@@ -26,6 +26,9 @@ impl Model {
     /// # Errors
     ///
     /// When a query fails.
+    // `party_id` is the payment's vendor; it is compared with the document's vendor on purpose, not
+    // with the currency next to it.
+    #[allow(clippy::suspicious_operation_groupings)]
     pub async fn apply_payment(
         db: &DatabaseConnection,
         change: &DocumentChange,

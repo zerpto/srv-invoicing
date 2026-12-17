@@ -29,11 +29,12 @@ pub struct InvoiceFromOrder {
 }
 
 impl InvoiceFromOrder {
-    /// Asks order for the sales order and fulfillment for its delivery
-    /// lines, leaves out the delivery lines an invoice already holds, and
-    /// checks the order's currency and customer as a new invoice's. Calls
-    /// peers, so never run it inside a database transaction; the delivery
-    /// lines are claimed again, under a lock, when the invoice is stored.
+    /// Asks order for the sales order and fulfillment for its delivery lines, leaves out the
+    /// delivery lines an invoice already holds, and checks the order's currency and customer as a
+    /// new invoice's.
+    ///
+    /// Calls peers, so never run it inside a database transaction; the delivery lines are claimed
+    /// again, under a lock, when the invoice is stored.
     ///
     /// # Errors
     ///

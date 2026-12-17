@@ -7,11 +7,11 @@ use super::Model;
 use crate::models::invoice_lines::PricedLine;
 
 impl Model {
-    /// Takes a transaction-scoped advisory lock per sales order the lines
-    /// bill (in a fixed order, so two requests cannot deadlock), so creating
-    /// invoices from the same order happens one after another: the second
-    /// sees what the first claimed once it commits. Nothing is locked for
-    /// lines entered by hand.
+    /// Takes a transaction-scoped advisory lock per sales order the lines bill (in a fixed order,
+    /// so two requests cannot deadlock), so creating invoices from the same order happens one after
+    /// another: the second sees what the first claimed once it commits.
+    ///
+    /// Nothing is locked for lines entered by hand.
     pub(super) async fn lock_sales_orders<C: ConnectionTrait>(
         db: &C,
         tenant_id: Uuid,

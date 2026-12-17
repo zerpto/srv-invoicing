@@ -9,10 +9,11 @@ use crate::{
 };
 
 impl Model {
-    /// The entry the invoice books, as the monolith's `book`: Dr the
-    /// receivable for the total, Cr each line's account for its subtotal (one
-    /// line per account, in the order the lines first use it). Dated on the
-    /// invoice date. The same frozen invoice always gives the same entry.
+    /// The entry the invoice books, as the monolith's `book`: Dr the receivable for the total, Cr
+    /// each line's account for its subtotal (one line per account, in the order the lines first use
+    /// it).
+    ///
+    /// Dated on the invoice date. The same frozen invoice always gives the same entry.
     pub(super) fn journal_posting(
         &self,
         receivable: Uuid,

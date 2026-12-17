@@ -9,13 +9,13 @@ use crate::{
     models::invoice_lines::{check_lines, LineSide, PricedLines},
 };
 
-/// Checks the new list of lines of a draft. A line with an `id` keeps that
-/// stored line (its id and, for a line made from a delivery, its source); a
-/// line without one is a new line entered by hand. On a line made from a
-/// delivery the item cannot change and the quantity cannot rise above the
-/// delivered quantity kept when the line was made. Every line is then
-/// checked with inventory and accounting as any line is. Calls peers, so
-/// never run it inside a database transaction.
+/// Checks the new list of lines of a draft.
+///
+/// A line with an `id` keeps that stored line (its id and, for a line made from a delivery, its
+/// source); a line without one is a new line entered by hand. On a line made from a delivery the
+/// item cannot change and the quantity cannot rise above the delivered quantity kept when the line
+/// was made. Every line is then checked with inventory and accounting as any line is. Calls peers,
+/// so never run it inside a database transaction.
 ///
 /// # Errors
 ///

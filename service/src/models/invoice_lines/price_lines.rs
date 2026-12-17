@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use std::{collections::HashMap, hash::BuildHasher};
 
 use sea_orm::prelude::Decimal;
 use uuid::Uuid;
@@ -19,12 +19,12 @@ use crate::{grpc::peers::PeerItem, http::IdKind};
 /// # Errors
 ///
 /// The first refused line's [`LineError`].
-pub fn price_lines(
+pub fn price_lines<S1: BuildHasher, S2: BuildHasher, S3: BuildHasher>(
     lines: Vec<NewLine>,
     side: LineSide,
-    items: &HashMap<Uuid, PeerItem>,
-    accounts: &HashMap<Uuid, bool>,
-    receipts: &HashMap<Uuid, ReceiptSnapshot>,
+    items: &HashMap<Uuid, PeerItem, S1>,
+    accounts: &HashMap<Uuid, bool, S2>,
+    receipts: &HashMap<Uuid, ReceiptSnapshot, S3>,
 ) -> Result<PricedLines, LineError> {
     let mut priced = Vec::with_capacity(lines.len());
     for line in lines {

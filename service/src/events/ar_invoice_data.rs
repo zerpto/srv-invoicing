@@ -4,10 +4,11 @@ use zerpto_core::helpers::format_amount;
 
 use crate::models::{ar_invoice_lines, ar_invoices};
 
-/// What `ar_invoice.posted` and `ar_invoice.voided` both say about the
-/// invoice and its lines (`contract.event`, `events/invoicing/`). Ids are
-/// plain lowercase UUIDs, amounts and quantities decimal strings with two
-/// decimals; a line's `amount` is its subtotal before tax.
+/// What `ar_invoice.posted` and `ar_invoice.voided` both say about the invoice and its lines
+/// (`contract.event`, `events/invoicing/`).
+///
+/// Ids are plain lowercase UUIDs, amounts and quantities decimal strings with two decimals; a
+/// line's `amount` is its subtotal before tax.
 pub(super) fn ar_invoice_data(
     invoice: &ar_invoices::Model,
     lines: &[ar_invoice_lines::Model],

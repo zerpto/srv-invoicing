@@ -7,9 +7,10 @@ use zerpto_proto::accounting::v1::{
 
 use super::{Peer, PeerClients};
 
-/// The account that fills `role` in the tenant's books (Accounts Receivable
-/// for invoices, Accounts Payable for bills), from accounting. `None` when the
-/// chart has none, or the one it has does not accept postings: the monolith's
+/// The account that fills `role` in the tenant's books (Accounts Receivable for invoices, Accounts
+/// Payable for bills), from accounting.
+///
+/// `None` when the chart has none, or the one it has does not accept postings: the monolith's
 /// "account missing".
 ///
 /// # Errors

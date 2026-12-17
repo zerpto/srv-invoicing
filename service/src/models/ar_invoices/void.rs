@@ -9,10 +9,10 @@ use crate::{
 };
 
 impl Model {
-    /// Voids a posted invoice, as the monolith: its entry is reversed in
-    /// accounting on the tenant's today, and it no longer counts as owed.
-    /// Void is final. Safe to repeat: accounting reverses an entry at most
-    /// once.
+    /// Voids a posted invoice, as the monolith: its entry is reversed in accounting on the tenant's
+    /// today, and it no longer counts as owed.
+    ///
+    /// Void is final. Safe to repeat: accounting reverses an entry at most once.
     ///
     /// # Errors
     ///

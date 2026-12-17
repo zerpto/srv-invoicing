@@ -6,10 +6,11 @@ use zerpto_core::events::{envelope::EventEnvelope, outbox};
 use super::ar_invoice_data::ar_invoice_data;
 use crate::models::{ar_invoice_lines, ar_invoices};
 
-/// Records `ar_invoice.voided` (subject `zerpto.invoicing.ar_invoice.voided`, stream
-/// `INVOICING`) in the outbox. Pass the **same transaction**
-/// that moves the invoice from posted to void, its lines in position order
-/// (as posted), and `voided_on`, the tenant's date the reversal is booked on.
+/// Records `ar_invoice.voided` (subject `zerpto.invoicing.ar_invoice.voided`, stream `INVOICING`)
+/// in the outbox.
+///
+/// Pass the **same transaction** that moves the invoice from posted to void, its lines in position
+/// order (as posted), and `voided_on`, the tenant's date the reversal is booked on.
 ///
 /// # Errors
 ///

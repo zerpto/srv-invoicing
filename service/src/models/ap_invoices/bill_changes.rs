@@ -29,10 +29,11 @@ pub struct BillChanges {
 }
 
 impl BillChanges {
-    /// Checks what changes with the services that own it. As in the
-    /// monolith, a new vendor without new lines checks the stored lines
-    /// again, since their receipts must be for the new vendor's orders. Calls
-    /// peers, so never run it inside a database transaction.
+    /// Checks what changes with the services that own it.
+    ///
+    /// As in the monolith, a new vendor without new lines checks the stored lines again, since
+    /// their receipts must be for the new vendor's orders. Calls peers, so never run it inside a
+    /// database transaction.
     ///
     /// # Errors
     ///

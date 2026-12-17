@@ -9,13 +9,13 @@ use crate::{
 };
 
 impl Model {
-    /// Posts a draft: Dr expense, Cr Accounts Payable, booked in accounting;
-    /// then, when the bill asks for it, payment applies the down payments of
-    /// its orders; then the bill is marked posted with what is left to pay.
-    /// Safe to repeat: the draft is frozen first, and accounting and payment
-    /// each act at most once per bill, so a retry after a lost answer
-    /// finishes the same posting. Accounting refusing the entry unfreezes the
-    /// draft; payment refusing leaves it frozen with its entry booked, to be
+    /// Posts a draft: Dr expense, Cr Accounts Payable, booked in accounting; then, when the bill
+    /// asks for it, payment applies the down payments of its orders; then the bill is marked posted
+    /// with what is left to pay.
+    ///
+    /// Safe to repeat: the draft is frozen first, and accounting and payment each act at most once
+    /// per bill, so a retry after a lost answer finishes the same posting. Accounting refusing the
+    /// entry unfreezes the draft; payment refusing leaves it frozen with its entry booked, to be
     /// posted again once the cause is fixed.
     ///
     /// # Errors

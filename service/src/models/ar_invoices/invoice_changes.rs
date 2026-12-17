@@ -8,12 +8,12 @@ use super::{
 };
 use crate::models::invoice_lines::{check_currency, LineSide};
 
-/// A change to a draft. Every field is optional; `notes: Some(None)` clears
-/// the notes, and `lines` replaces the whole list (an empty list leaves the
-/// invoice without lines, as in the monolith): a line sent with its `id` is
-/// kept, a stored line left out is removed (freeing its delivery line), and a
-/// line without `id` is new. Without a new `due_date`, the stored one stays,
-/// even when the customer changes.
+/// A change to a draft.
+///
+/// Every field is optional; `notes: Some(None)` clears the notes, and `lines` replaces the whole
+/// list (an empty list leaves the invoice without lines, as in the monolith): a line sent with its
+/// `id` is kept, a stored line left out is removed (freeing its delivery line), and a line without
+/// `id` is new. Without a new `due_date`, the stored one stays, even when the customer changes.
 #[derive(Debug, Default)]
 pub struct InvoiceChanges {
     /// API id.

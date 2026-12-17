@@ -6,10 +6,11 @@ use crate::{
     models::invoice_lines::{DeliverySource, LineError, PricedLine, PricedLines},
 };
 
-/// One invoice line per delivery line, in the order given: the delivered
-/// quantity, with the item, description, unit price and account of the sales
-/// order line it delivers. The order sends no tax rate, so no line carries
-/// tax. Each line keeps its source and the delivered quantity.
+/// One invoice line per delivery line, in the order given: the delivered quantity, with the item,
+/// description, unit price and account of the sales order line it delivers.
+///
+/// The order sends no tax rate, so no line carries tax. Each line keeps its source and the
+/// delivered quantity.
 ///
 /// The item and account come from the order as they are; accounting refuses
 /// an account it cannot book to when the invoice is posted, as for an

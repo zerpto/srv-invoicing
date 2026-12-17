@@ -6,6 +6,10 @@ use super::{find::find, respond::respond};
 use crate::http::v1::controllers::Access;
 
 /// `GET /v1/ap/invoices/{id}`. Reads this service only.
+///
+/// # Errors
+///
+/// `401`, `404` for an unknown bill.
 #[debug_handler]
 pub async fn show(
     session: CurrentSession,

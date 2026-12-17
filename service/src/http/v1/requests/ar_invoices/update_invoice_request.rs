@@ -9,10 +9,11 @@ use zerpto_core::{
 use super::InvoiceLineChangeRequest;
 use crate::{http::v1::requests::parse_date::parse_date, models::ar_invoices::InvoiceChanges};
 
-/// `PATCH /v1/ar/invoices/{id}` (`ArInvoiceUpdate`): only the fields sent
-/// change, and only on a draft. `lines` replaces the whole list: send the
-/// `id` of each stored line to keep (a line made from a delivery keeps its
-/// source only so), and no `id` for a new line. `notes` is cleared by sending
+/// `PATCH /v1/ar/invoices/{id}` (`ArInvoiceUpdate`): only the fields sent change, and only on a
+/// draft.
+///
+/// `lines` replaces the whole list: send the `id` of each stored line to keep (a line made from a
+/// delivery keeps its source only so), and no `id` for a new line. `notes` is cleared by sending
 /// `null`.
 #[derive(Debug, Deserialize, Serialize, Validate, TS)]
 pub struct UpdateInvoiceRequest {

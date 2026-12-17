@@ -1,8 +1,9 @@
 use sea_orm::prelude::Decimal;
 use uuid::Uuid;
 
-/// What a bill line for a goods receipt line keeps of the receipt and the
-/// order, when the line is written: enough for the three-way match and the
+/// What a bill line for a goods receipt line keeps of the receipt and the order.
+///
+/// Taken when the line is written: enough for the three-way match and the
 /// receipts a bill covers, without asking fulfillment or order again.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ReceiptSnapshot {

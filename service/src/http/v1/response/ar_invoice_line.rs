@@ -4,9 +4,10 @@ use zerpto_core::helpers::format_amount;
 
 use crate::{http::IdKind, models::ar_invoice_lines};
 
-/// A line of a customer invoice (`invl-`) (`ArInvoiceLine` in the API
-/// contract). A line made from a sales order's posted delivery carries its
-/// source; the four source fields are null on a line entered by hand.
+/// A line of a customer invoice (`invl-`) (`ArInvoiceLine` in the API contract).
+///
+/// A line made from a sales order's posted delivery carries its source; the four source fields are
+/// null on a line entered by hand.
 #[derive(Debug, Serialize, Deserialize, TS)]
 pub struct ArInvoiceLine {
     pub id: String,

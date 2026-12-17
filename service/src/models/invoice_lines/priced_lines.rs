@@ -24,7 +24,7 @@ impl PricedLines {
         let sum = |amounts: Vec<Decimal>| {
             amounts
                 .into_iter()
-                .try_fold(Decimal::ZERO, |sum, amount| sum.checked_add(amount))
+                .try_fold(Decimal::ZERO, Decimal::checked_add)
                 .filter(|sum| *sum < limit)
                 .ok_or(LineError::AmountTooLarge)
         };

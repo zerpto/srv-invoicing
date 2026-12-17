@@ -21,6 +21,12 @@ use crate::{
 /// `POST /v1/sales/orders/{id}/invoice`: a draft invoice for the order's
 /// posted delivery lines no invoice holds yet. With an `Idempotency-Key`, a
 /// retry returns the same invoice.
+///
+/// # Errors
+///
+/// `400` for a malformed body, `401`, `403`, `404` for an unknown order, `409`
+/// (`order_not_invoiceable`, `delivery_already_invoiced`), `422` for a refused line,
+/// `503 dependency_unavailable` when a peer cannot answer; nothing is created.
 #[debug_handler]
 pub async fn create_from_sales_order(
     session: CurrentSession,

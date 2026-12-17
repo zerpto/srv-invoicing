@@ -4,10 +4,11 @@ use super::Model;
 use crate::models::{ar_invoice_lines, invoice_lines::PricedLine};
 
 impl Model {
-    /// Inserts the invoice's lines in the order given. A line a change keeps
-    /// keeps its id. A line made from a delivery keeps its source and claims
-    /// its delivery line (`active_delivery_line_id`): call this only for an
-    /// invoice that is not void.
+    /// Inserts the invoice's lines in the order given.
+    ///
+    /// A line a change keeps keeps its id. A line made from a delivery keeps its source and claims
+    /// its delivery line (`active_delivery_line_id`): call this only for an invoice that is not
+    /// void.
     pub(super) async fn store_lines<C: ConnectionTrait>(
         db: &C,
         tenant_id: Uuid,

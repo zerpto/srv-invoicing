@@ -8,6 +8,11 @@ use crate::http::v1::controllers::Access;
 /// `POST /v1/ap/invoices/{id}/void`: reverse a posted bill. Safe to
 /// repeat after a `503`. With an `Idempotency-Key`, a retry returns the
 /// bill as it is.
+///
+/// # Errors
+///
+/// `401`, `403`, `404` for an unknown bill, `409` when the bill is not posted, `422` when it
+/// cannot be voided, `503 dependency_unavailable` when a peer cannot answer (repeat the call).
 #[debug_handler]
 pub async fn void(
     session: CurrentSession,

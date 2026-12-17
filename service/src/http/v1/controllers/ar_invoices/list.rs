@@ -16,6 +16,10 @@ use crate::{
 };
 
 /// `GET /v1/ar/invoices`: newest first, with lines. Reads this service only.
+///
+/// # Errors
+///
+/// `400` for an unknown `status` or `sort`, or a malformed date or time; `401`.
 #[debug_handler]
 pub async fn list(
     session: CurrentSession,

@@ -4,10 +4,11 @@ use zerpto_core::events::{envelope::EventEnvelope, outbox};
 use super::ar_invoice_data::ar_invoice_data;
 use crate::models::{ar_invoice_lines, ar_invoices};
 
-/// Records `ar_invoice.posted` (subject `zerpto.invoicing.ar_invoice.posted`, stream
-/// `INVOICING`) in the outbox. Pass the **same transaction**
-/// that moves the invoice from draft to posted, and its lines in position
-/// order.
+/// Records `ar_invoice.posted` (subject `zerpto.invoicing.ar_invoice.posted`, stream `INVOICING`)
+/// in the outbox.
+///
+/// Pass the **same transaction** that moves the invoice from draft to posted, and its lines in
+/// position order.
 ///
 /// # Errors
 ///

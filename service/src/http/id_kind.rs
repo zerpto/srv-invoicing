@@ -1,9 +1,10 @@
 use zerpto_core::http::ids::ApiIds;
 
-/// The API id prefixes this service reads and writes. `zerpto-core` registers
-/// none. Invoicing owns the invoice, bill and document kinds (the same
-/// prefixes as the monolith); the others are references to records of other
-/// services, and must match the owner's.
+/// The API id prefixes this service reads and writes.
+///
+/// `zerpto-core` registers none. Invoicing owns the invoice, bill and document kinds (the same
+/// prefixes as the monolith); the others are references to records of other services, and must
+/// match the owner's.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum IdKind {
     /// Owned by IAM; only read from the token.

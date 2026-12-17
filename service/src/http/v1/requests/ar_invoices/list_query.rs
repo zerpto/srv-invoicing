@@ -31,9 +31,18 @@ impl ListQuery {
         let filter = Filter {
             status: list_status(self.status.as_deref())?,
             // An id that is not one of its kind matches nothing.
-            customer_id: id_filter(IdKind::Customer, self.customer_id.as_deref()),
-            sales_order_id: id_filter(IdKind::SalesOrder, self.sales_order_id.as_deref()),
-            delivery_id: id_filter(IdKind::Delivery, self.delivery_id.as_deref()),
+            customer_id: self
+                .customer_id
+                .as_deref()
+                .map(|id| id_filter(IdKind::Customer, id)),
+            sales_order_id: self
+                .sales_order_id
+                .as_deref()
+                .map(|id| id_filter(IdKind::SalesOrder, id)),
+            delivery_id: self
+                .delivery_id
+                .as_deref()
+                .map(|id| id_filter(IdKind::Delivery, id)),
             due_before: QueryParam::new(
                 self.due_before.as_deref(),
                 "due_before",

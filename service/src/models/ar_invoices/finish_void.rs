@@ -8,10 +8,11 @@ use crate::{
 };
 
 impl Model {
-    /// Marks a posted invoice void, owing nothing, frees its delivery lines
-    /// to be invoiced again (the lines keep their source), and records
-    /// `ar_invoice.voided` dated `voided_on` in the same transaction. One
-    /// already void is returned as it is, and nothing is published again.
+    /// Marks a posted invoice void, owing nothing, frees its delivery lines to be invoiced again
+    /// (the lines keep their source), and records `ar_invoice.voided` dated `voided_on` in the same
+    /// transaction.
+    ///
+    /// One already void is returned as it is, and nothing is published again.
     ///
     /// # Errors
     ///

@@ -11,10 +11,11 @@ use crate::{
     models::ap_invoices::BillChanges,
 };
 
-/// `PATCH /v1/ap/invoices/{id}` (`ApInvoiceUpdate`): only the fields sent
-/// change, and only on a draft. `lines` replaces the whole list;
-/// `vendor_invoice_number`, `notes` and `document_id` are cleared by sending
-/// `null`.
+/// `PATCH /v1/ap/invoices/{id}` (`ApInvoiceUpdate`): only the fields sent change, and only on a
+/// draft.
+///
+/// `lines` replaces the whole list; `vendor_invoice_number`, `notes` and `document_id` are cleared
+/// by sending `null`.
 #[derive(Debug, Deserialize, Serialize, Validate, TS)]
 pub struct UpdateBillRequest {
     pub vendor_id: Option<String>,

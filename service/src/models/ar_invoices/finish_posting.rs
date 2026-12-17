@@ -4,10 +4,11 @@ use super::{InvoiceError, Model};
 use crate::{events, models::Status};
 
 impl Model {
-    /// Marks a frozen draft posted with the entry accounting booked for it,
-    /// and records `ar_invoice.posted` in the same transaction. An invoice
-    /// already posted with that entry is returned as it is, and nothing is
-    /// published again.
+    /// Marks a frozen draft posted with the entry accounting booked for it, and records
+    /// `ar_invoice.posted` in the same transaction.
+    ///
+    /// An invoice already posted with that entry is returned as it is, and nothing is published
+    /// again.
     ///
     /// # Errors
     ///

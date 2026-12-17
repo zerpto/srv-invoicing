@@ -1,7 +1,8 @@
-//! Vendor bills (AP): what the tenant owes its vendors. Ported from the
-//! monolith's `models/ap_invoices.rs`; the vendor, items, accounts, goods
-//! receipts and purchase orders are checked over gRPC, the entry is booked in
-//! accounting and down payments are applied by payment.
+//! Vendor bills (AP): what the tenant owes its vendors.
+//!
+//! Ported from the monolith's `models/ap_invoices.rs`; the vendor, items, accounts, goods receipts
+//! and purchase orders are checked over gRPC, the entry is booked in accounting and down payments
+//! are applied by payment.
 //!
 //! A line for a goods receipt line keeps a snapshot of the receipt and the
 //! order line, taken when the line is written, for the three-way match and

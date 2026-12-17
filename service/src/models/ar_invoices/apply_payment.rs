@@ -10,11 +10,11 @@ use crate::{
 };
 
 impl Model {
-    /// Applies what a payment event says about one invoice: records its
-    /// allocations, works out what the invoice owes from all of them and moves
-    /// the status (`posted`, `partially_paid`, `paid`), publishing
-    /// `ar_invoice.amount_due_changed` in the same transaction when the amount
-    /// moved. Safe to repeat and to receive out of order.
+    /// Applies what a payment event says about one invoice: records its allocations, works out what
+    /// the invoice owes from all of them and moves the status (`posted`, `partially_paid`, `paid`),
+    /// publishing `ar_invoice.amount_due_changed` in the same transaction when the amount moved.
+    ///
+    /// Safe to repeat and to receive out of order.
     ///
     /// Ported from the monolith's `take_payment` and `settle_status`. Money
     /// for an invoice that is unknown here, of another customer or in another
@@ -23,6 +23,9 @@ impl Model {
     /// # Errors
     ///
     /// When a query fails.
+    // `party_id` is the payment's customer; it is compared with the document's customer on purpose, not
+    // with the currency next to it.
+    #[allow(clippy::suspicious_operation_groupings)]
     pub async fn apply_payment(
         db: &DatabaseConnection,
         change: &DocumentChange,

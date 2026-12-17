@@ -8,10 +8,11 @@ use zerpto_proto::accounting::v1::{
 
 use super::{JournalPosting, Peer, PeerClients, PostingOutcome};
 
-/// Books `posting` in accounting and waits for the answer. Accounting books a
-/// source at most once, so repeating the same posting is safe; when this
-/// fails with `503`, whether it was booked is unknown and the caller must
-/// repeat the same posting to find out.
+/// Books `posting` in accounting and waits for the answer.
+///
+/// Accounting books a source at most once, so repeating the same posting is safe; when this fails
+/// with `503`, whether it was booked is unknown and the caller must repeat the same posting to find
+/// out.
 ///
 /// # Errors
 ///

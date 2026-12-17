@@ -1,7 +1,7 @@
-//! What this service publishes and what it consumes from other services'
-//! events. The outbox and the relay are in `zerpto_core::events`; publishers
-//! here only call `outbox::Model::enqueue` inside the transaction of the
-//! change.
+//! What this service publishes and what it consumes from other services' events.
+//!
+//! The outbox and the relay are in `zerpto_core::events`; publishers here only call
+//! `outbox::Model::enqueue` inside the transaction of the change.
 
 mod amount_due_fields;
 mod ap_invoice_amount_due_changed;

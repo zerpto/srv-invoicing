@@ -7,12 +7,12 @@ use crate::{
 };
 
 impl Model {
-    /// Starts posting a draft, under its row lock. An invoice with nothing to
-    /// book (a total of zero) is posted at once without an entry, as in the
-    /// monolith, and `ar_invoice.posted` is recorded in the same
-    /// transaction. Otherwise the draft is frozen with `receivable` as the
-    /// account it books to; a draft frozen before keeps its account, so a
-    /// retry books exactly what the first attempt did.
+    /// Starts posting a draft, under its row lock.
+    ///
+    /// An invoice with nothing to book (a total of zero) is posted at once without an entry, as in
+    /// the monolith, and `ar_invoice.posted` is recorded in the same transaction. Otherwise the
+    /// draft is frozen with `receivable` as the account it books to; a draft frozen before keeps
+    /// its account, so a retry books exactly what the first attempt did.
     ///
     /// # Errors
     ///

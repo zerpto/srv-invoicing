@@ -32,11 +32,12 @@ impl PaymentEvent {
             }
         };
         let movement = match event.event_type.as_str() {
-            "customer_payment.posted" | "vendor_payment.posted" => Movement::Allocated,
             "vendor_payment.allocated" if data.cause.as_deref() == Some("down_payment") => {
                 Movement::DownPaymentAllocated
             }
-            "vendor_payment.allocated" => Movement::Allocated,
+            "customer_payment.posted" | "vendor_payment.posted" | "vendor_payment.allocated" => {
+                Movement::Allocated
+            }
             "vendor_payment.allocation_removed" => Movement::Removed,
             "vendor_payment.voided" => Movement::Voided,
             _ => return None,

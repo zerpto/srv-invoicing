@@ -4,9 +4,11 @@ use loco_rs::prelude::*;
 use super::{Column, Entity, Model};
 
 impl Model {
-    /// The next number in the tenant's sequence for the year of `date`:
-    /// `AP-2026-00031`, as the monolith. Two bills created at once may get
-    /// the same answer; the unique index refuses the second, which asks again.
+    /// The next number in the tenant's sequence for the year of `date`: `AP-2026-00031`, as the
+    /// monolith.
+    ///
+    /// Two bills created at once may get the same answer; the unique index refuses the second,
+    /// which asks again.
     pub(super) async fn next_number<C: ConnectionTrait>(
         db: &C,
         tenant_id: Uuid,

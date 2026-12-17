@@ -10,11 +10,11 @@ use crate::{
 };
 
 impl Model {
-    /// Asks payment to pay the bill with the unapplied down payments of the
-    /// orders its receipts belong to (the monolith's `use_down_payments`), up
-    /// to the total, dated on the invoice date. Returns what was applied;
-    /// nothing when no line is for a receipt. Payment applies them at most
-    /// once per bill, so asking again is safe.
+    /// Asks payment to pay the bill with the unapplied down payments of the orders its receipts
+    /// belong to (the monolith's `use_down_payments`), up to the total, dated on the invoice date.
+    ///
+    /// Returns what was applied; nothing when no line is for a receipt. Payment applies them at
+    /// most once per bill, so asking again is safe.
     ///
     /// # Errors
     ///
