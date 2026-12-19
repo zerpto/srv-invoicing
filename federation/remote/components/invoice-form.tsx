@@ -1,6 +1,7 @@
 import { ReceiptPercentIcon } from "@heroicons/react/24/outline";
 import {
   Button,
+  DateField,
   DocAside,
   DocAsideSection,
   DocFigure,
@@ -294,18 +295,32 @@ function DirectInvoiceForm({
           <DocAside title={td.detailsTitle}>
             <DocAsideSection title={t.bill.dates}>
               <div className="flex flex-col gap-3">
-                <TextField
-                  label={td.invoiceDate}
-                  type="date"
-                  error={errors.invoiceDate?.message}
-                  {...register("invoiceDate")}
+                <Controller
+                  name="invoiceDate"
+                  control={control}
+                  render={({ field }) => (
+                    <DateField
+                      label={td.invoiceDate}
+                      value={field.value ?? ""}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      error={errors.invoiceDate?.message}
+                    />
+                  )}
                 />
-                <TextField
-                  label={td.dueDateLabel}
-                  type="date"
-                  hint={t.editor.dueHint}
-                  error={errors.dueDate?.message}
-                  {...register("dueDate")}
+                <Controller
+                  name="dueDate"
+                  control={control}
+                  render={({ field }) => (
+                    <DateField
+                      label={td.dueDateLabel}
+                      hint={t.editor.dueHint}
+                      value={field.value ?? ""}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      error={errors.dueDate?.message}
+                    />
+                  )}
                 />
               </div>
             </DocAsideSection>
