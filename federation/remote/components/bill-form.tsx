@@ -5,6 +5,7 @@ import {
   Alert,
   Button,
   ConfirmDialog,
+  DateField,
   DocAside,
   DocAsideSection,
   DocFigure,
@@ -609,18 +610,32 @@ function Bill({
             </DocAsideSection>
             <DocAsideSection title={t.bill.dates}>
               <div className="flex flex-col gap-3">
-                <TextField
-                  label={t.bill.billDate}
-                  type="date"
-                  error={errors.invoiceDate?.message}
-                  {...register("invoiceDate")}
+                <Controller
+                  name="invoiceDate"
+                  control={control}
+                  render={({ field }) => (
+                    <DateField
+                      label={t.bill.billDate}
+                      value={field.value ?? ""}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      error={errors.invoiceDate?.message}
+                    />
+                  )}
                 />
-                <TextField
-                  label={td.dueDateLabel}
-                  type="date"
-                  hint={te.dueHint}
-                  error={errors.dueDate?.message}
-                  {...register("dueDate")}
+                <Controller
+                  name="dueDate"
+                  control={control}
+                  render={({ field }) => (
+                    <DateField
+                      label={td.dueDateLabel}
+                      hint={te.dueHint}
+                      value={field.value ?? ""}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      error={errors.dueDate?.message}
+                    />
+                  )}
                 />
                 <Controller
                   name="applyDownPayments"

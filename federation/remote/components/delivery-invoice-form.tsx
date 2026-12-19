@@ -2,6 +2,7 @@ import { ListBulletIcon, ReceiptPercentIcon } from "@heroicons/react/24/outline"
 import {
   Button,
   DataTable,
+  DateField,
   DocAside,
   DocAsideSection,
   DocCard,
@@ -437,19 +438,17 @@ export function DeliveryInvoiceForm({
         <DocAside title={td.detailsTitle}>
           <DocAsideSection title={t.bill.dates}>
             <div className="flex flex-col gap-3">
-              <TextField
+              <DateField
                 label={td.invoiceDate}
-                type="date"
                 value={invoiceDate}
-                onChange={(event) => setInvoiceDate(event.target.value)}
+                onChange={setInvoiceDate}
                 error={errors.date}
               />
-              <TextField
+              <DateField
                 label={td.dueDateLabel}
-                type="date"
                 hint={te.dueHint}
                 value={dueDate}
-                onChange={(event) => setDueDate(event.target.value)}
+                onChange={setDueDate}
               />
             </div>
           </DocAsideSection>
